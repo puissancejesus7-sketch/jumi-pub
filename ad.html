@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<body style="margin:0">
+<script>
+  // Seuls vos codes sont acceptés.
+  var SIZES = {
+    "a2e832dc777f05a28b890357e6b6ecda": [320, 50],
+    "7abc5b74e588bf87cfb8a857210e659f": [300, 250],
+    "8a83f5f17e391a6e7e33c8102f2a39df": [468, 60],
+    "b03a886b8ca34cacd4c57b7299391908": [728, 90],
+    "cdc9ea797b20365b25adbe31c67c7c40": [160, 300],
+    "f3fa5a5beae9c47c28ac9cd952c41fa1": [160, 600]
+  };
+  var NATIVE = "e3f56aa55dc855eed66a4c71600d963c";
+  var key = new URLSearchParams(location.search).get("k");
+  if (key === NATIVE) {
+    document.write('<div id="container-' + key + '"></div><script async src="https://bauval.org/21/' + key + '"><\/script>');
+  } else if (Object.prototype.hasOwnProperty.call(SIZES, key)) {
+    window.atOptions = { key: key, format: "iframe", width: SIZES[key][0], height: SIZES[key][1], params: {} };
+    document.write('<script src="https://bauval.org/22/' + key + '"><\/script>');
+  }
+</script>
